@@ -161,9 +161,9 @@ samtools view \
 samtools quickcheck -v "$FILTERED_BAM"
 
 # Remove raw BAM after successful filtering
-if [[ $(stat -c %s "$FILTERED_BAM") -gt 512000 ]]; then
-    rm "$RAW_BAM"
-fi
+#if [[ $(stat -c %s "$FILTERED_BAM") -gt 512000 ]]; then
+    #rm "$RAW_BAM"
+#fi
 
 # =========================================================
 # 6. Sort BAM
@@ -180,9 +180,9 @@ samtools sort \
 samtools quickcheck -v "$SORTED_BAM"
 
 # Remove filtered BAM after successful sorting
-if [[ $(stat -c %s "$SORTED_BAM") -gt 512000 ]]; then
-    rm "$FILTERED_BAM"
-fi
+#if [[ $(stat -c %s "$SORTED_BAM") -gt 512000 ]]; then
+#    rm "$FILTERED_BAM"
+#fi
 
 # =========================================================
 # 7. Remove PCR duplicates
@@ -223,9 +223,9 @@ if [[ -s "$DEDUP_BAM" && -s "${DEDUP_BAM}.bai" ]]; then
     echo "Final BAM and index successfully created."
 
     # Remove intermediate BAMs
-    rm -f "$RAW_BAM"
-    rm -f "$FILTERED_BAM"
-    rm -f "$SORTED_BAM"
+    #rm -f "$RAW_BAM"
+    #rm -f "$FILTERED_BAM"
+    #rm -f "$SORTED_BAM"
 
     # Remove temporary directory
     rm -rf -- "$TMPDIR_SAMPLE"
